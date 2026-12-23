@@ -65,6 +65,19 @@
   .note { font-size: 15px; color: var(--muted); margin-top: 10px; }
   .share { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
   .share img { width: 180px; height: 180px; background: #fff; border-radius: 14px; border: 1px solid var(--line); padding: 6px; }
+  form.contact { display: grid; gap: 14px; max-width: 640px; }
+  form.contact label { display: grid; gap: 6px; font-weight: 700; font-size: 15px; }
+  form.contact label small { font-weight: 400; color: var(--muted); }
+  form.contact input, form.contact select, form.contact textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: var(--ink); }
+  form.contact textarea { min-height: 150px; resize: vertical; }
+  form.contact input:focus, form.contact select:focus, form.contact textarea:focus { outline: 3px solid var(--soft-2); border-color: var(--primary); }
+  form.contact .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form.contact button { justify-self: start; border: 0; cursor: pointer; background: var(--primary); color: #fff; }
+  form.contact button:disabled { opacity: 0.6; cursor: wait; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { margin: 0; font-weight: 700; }
+  .form-status.ok { color: var(--primary); }
+  .form-status.err { color: var(--sos); }
   footer { background: #0b1220; color: #cbd5e1; padding: 36px 0; font-size: 15px; }
   footer a { color: #fff; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
@@ -75,6 +88,7 @@
     .phone { width: min(250px, 66vw); }
     .grid3, .grid2 { grid-template-columns: 1fr; }
     .share { grid-template-columns: 1fr; justify-items: start; }
+    form.contact .row2 { grid-template-columns: 1fr; }
     section { padding: 48px 0; }
   }
 </style>
@@ -125,7 +139,7 @@
       <div class="card"><div class="ico">🕶️</div><h3>Anonima davvero</h3><p>Niente account, niente email, nessun dato personale. Al server arrivano solo celle di circa 10 m, con l'inizio e la fine dell'uscita tagliati: casa tua non compare. Il nome in classifica lo scegli tu.</p></div>
       <div class="card"><div class="ico"><span class="sos">SOS</span></div><h3>Un tasto per chiedere aiuto</h3><p>In strada lɜ ciclistɜ subiscono spesso soprusi, e chi fa sport all'aperto rischia molestie e aggressioni. Tenendo premuto SOS: la tua posizione, il 112, un SMS alla persona di fiducia che scegli tu, una sirena. Non parte niente da solo.</p></div>
       <div class="card"><div class="ico">🐜</div><h3>Strade scelte da chi pedala</h3><p>Non da chi guida un'auto, né dalla strada più corta. Se lɜ ciclistɜ allungano di 300 m per evitare un vialone, quel "voto con le ruote" è proprio ciò che CicloAnts raccoglie.</p></div>
-      <div class="card"><div class="ico">🤝</div><h3>Gratis e aperta</h3><p>Nessun abbonamento, nessuna pubblicità. Il codice è pubblico su GitHub, e la teoria su cui si basa è spiegata per intero.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Gratis e aperta</h3><p>Nessun abbonamento, nessuna pubblicità. È software libero (licenza AGPL): il codice è su GitHub e la teoria su cui si basa è spiegata per intero.</p></div>
     </div>
   </div>
 </section>
@@ -157,12 +171,86 @@
   </div>
 </section>
 
+<section class="alt" id="contatti">
+  <div class="wrap">
+    <h2>Scrivimi</h2>
+    <p class="sub">Hai trovato un errore, hai un'idea, vuoi dare una mano con il codice, la grafica o le traduzioni, o far conoscere CicloAnts nel tuo quartiere? Segnalazioni, critiche e proposte di collaborazione sono più che benvenute.</p>
+    <form class="contact" id="contact-form" novalidate>
+      <div class="row2">
+        <label><span>Di cosa si tratta</span>
+          <select name="topic">
+            <option value="segnalazione">Segnalazione di un problema</option>
+            <option value="idea">Idea o suggerimento</option>
+            <option value="collaborazione">Voglio collaborare</option>
+            <option value="altro">Altro</option>
+          </select>
+        </label>
+        <label><span>Nome <small>(facoltativo)</small></span>
+          <input name="name" maxlength="80" autocomplete="name">
+        </label>
+      </div>
+      <label><span>Messaggio</span>
+        <textarea name="message" maxlength="4000" required></textarea>
+      </label>
+      <label><span>Come ricontattarti <small>(facoltativo: email, Telegram… solo se vuoi una risposta)</small></span>
+        <input name="reply" maxlength="200" autocomplete="email">
+      </label>
+      <div class="trap" aria-hidden="true"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit">Invia il messaggio</button>
+      <p class="form-status" id="contact-status" role="status"></p>
+      <p class="note" style="margin:0">Il messaggio arriva solo a chi sviluppa CicloAnts. Se lasci un contatto, lo uso soltanto per risponderti.</p>
+    </form>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div>🐜 CicloAnts · <a href="https://github.com/cicloants/cicloants/blob/main/docs/teoria.md">La teoria completa</a> · <a href="https://github.com/cicloants/cicloants">Codice su GitHub</a></div>
+    <div>🐜 CicloAnts · <a href="https://github.com/cicloants/cicloants/blob/main/docs/teoria.md">La teoria completa</a> · <a href="https://github.com/cicloants/cicloants">Codice su GitHub</a> · <a href="#contatti">Contatti</a></div>
     <div>Mappa nell'immagine: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, © OpenMapTiles, OpenFreeMap</div>
   </div>
 </footer>
 
+<script>
+  (function () {
+    var opened = Date.now();
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('contact-status');
+    var button = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = Object.fromEntries(new FormData(form).entries());
+      if ((data.message || '').trim().length < 10) {
+        status.className = 'form-status err';
+        status.textContent = 'Scrivi qualche parola in più (almeno 10 caratteri).';
+        return;
+      }
+      data.elapsedMs = Date.now() - opened;
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Invio in corso…';
+      fetch('https://cicloants-api.cicloants.workers.dev/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok) {
+            form.reset();
+            status.className = 'form-status ok';
+            status.textContent = 'Grazie! Il messaggio è arrivato.';
+          } else {
+            status.className = 'form-status err';
+            status.textContent = (res.j && res.j.error) || 'Invio non riuscito. Riprova tra qualche minuto.';
+          }
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.textContent = 'Invio non riuscito: controlla la connessione e riprova.';
+        })
+        .then(function () { button.disabled = false; });
+    });
+  })();
+</script>
 </body>
 </html>
