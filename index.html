@@ -51,6 +51,8 @@
   .sub { color: var(--muted); margin: 0 0 32px; max-width: 42em; }
   .quote { font-size: 20px; border-left: 4px solid var(--accent); padding: 4px 0 4px 18px; margin: 0; max-width: 40em; }
   .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide p { margin: 0; }
   .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
   section.alt .card { border-color: var(--soft-2); }
@@ -127,6 +129,7 @@
       <div class="card"><span class="num">1</span><h3>In sella!</h3><p>Premi <b>Pedala</b> e CicloAnts registra la tua uscita, così come le formiche depositano feromoni lungo il loro percorso. Mentre sei in bici puoi ascoltare la tua radio preferita o segnalare punti di interesse per la comunità.</p></div>
       <div class="card"><span class="num">2</span><h3>La scia si colora</h3><p>Più ciclistɜ passano da una strada, più si colora: <span class="ramp"></span> dall'azzurro al rosso. Le tracce non vengono "agganciate" alle strade: rampe, marciapiedi e scorciatoie contano.</p></div>
       <div class="card"><span class="num">3</span><h3>La comunità ti guida</h3><p>In <b>Pianifica</b> scegli dove andare: CicloAnts propone il percorso che segue le scie della comunità, tenendo conto anche del verso in cui sono state pedalate.</p></div>
+      <div class="card wide"><p>🏆 Se ti va, nel <b>Formicaio</b> puoi entrare nella classifica delle cicloformiche: chi ha percorso più km, chi ha fatto più uscite, chi ha aperto per prima strade nuove. Con un nome di fantasia scelto da te, senza account.</p></div>
     </div>
   </div>
 </section>
