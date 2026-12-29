@@ -60,6 +60,7 @@
   .card p { margin: 0; color: var(--muted); }
   .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; }
   .ico { font-size: 28px; line-height: 1; }
+  .ico-title { display: flex; align-items: center; gap: 10px; }
   .sos { display: inline-block; background: var(--sos); color: #fff; font-weight: 800; border-radius: 10px; padding: 2px 10px; letter-spacing: 0.05em; }
   .ramp { display: inline-block; width: 120px; height: 10px; border-radius: 5px; vertical-align: middle; background: linear-gradient(90deg, #38bdf8, #38bdf8 15%, #eab308 40%, #f97316 70%, #dc2626); }
   ol.steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
@@ -152,13 +153,13 @@
     <h2>Installala</h2>
     <p class="sub">Funziona su ogni telefono. Pensata per stare sul manubrio.</p>
     <div class="grid3">
-      <div class="card"><div class="ico">🤖</div><h3>Android</h3><p>C'è l'app vera, che registra anche a schermo spento.</p>
+      <div class="card"><h3 class="ico-title"><span class="ico" aria-hidden="true">🤖</span>Android</h3><p>C'è l'app vera, che registra anche a schermo spento.</p>
         <ol class="steps"><li>Apri <a href="https://github.com/cicloants/cicloants/releases/tag/dev">la pagina dei download</a> e scarica <b>CicloAnts-dev.apk</b>.</li><li>Aprilo e consenti l'installazione da questa fonte.</li></ol>
         <p class="note">È una versione di sviluppo: Android te lo segnala, è normale. L'app ti avvisa da sola quando ne esce una nuova.</p></div>
-      <div class="card"><div class="ico">🍎</div><h3>iPhone</h3><p>Si usa da Safari, come un'app.</p>
+      <div class="card"><h3 class="ico-title"><span class="ico" aria-hidden="true">🍎</span>iPhone</h3><p>Si usa da Safari, come un'app.</p>
         <ol class="steps"><li>Apri <a href="https://cicloants.pages.dev/">cicloants.pages.dev</a> in Safari.</li><li>Tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi alla schermata Home</b>.</li></ol>
         <p class="note">Durante l'uscita non bloccare lo schermo: iPhone ferma il GPS delle pagine web a schermo spento.</p></div>
-      <div class="card"><div class="ico">💻</div><h3>Computer</h3><p>Apri <a href="https://cicloants.pages.dev/">cicloants.pages.dev</a> nel browser per guardare la mappa, pianificare un giro o importare le tue vecchie uscite in formato GPX.</p></div>
+      <div class="card"><h3 class="ico-title"><span class="ico" aria-hidden="true">💻</span>Computer</h3><p>Apri <a href="https://cicloants.pages.dev/">cicloants.pages.dev</a> nel browser per guardare la mappa, pianificare un giro o importare le tue vecchie uscite in formato GPX.</p></div>
     </div>
   </div>
 </section>
