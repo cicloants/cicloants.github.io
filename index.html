@@ -40,6 +40,7 @@
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 17px; }
   .btn-main { background: #fff; color: var(--primary-dark); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
   .btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,0.55); }
+  .btn[hidden] { display: none; }
   .btn:hover { transform: translateY(-1px); }
   .tags { margin-top: 22px; color: #fcd34d; font-weight: 700; font-size: 15px; }
   .phone { justify-self: center; width: min(262px, 70vw); border-radius: 34px; padding: 10px; background: #0b1220; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
@@ -106,6 +107,7 @@
       <p class="lead">Le formiche trovano la strada migliore senza che nessuna la disegni: ognuna lascia una scia, e le scie più battute guidano le altre. CicloAnts fa lo stesso con lɜ ciclistɜ.</p>
       <div class="cta">
         <a class="btn btn-main" href="https://cicloants.pages.dev/">🚲 Apri l'app</a>
+        <a class="btn btn-ghost" id="cta-apk" href="https://github.com/cicloants/cicloants/releases/latest/download/CicloAnts.apk" hidden>📥 Scarica l'app Android</a>
         <a class="btn btn-ghost" href="#installa">Come installarla</a>
       </div>
       <div class="tags">Gratis · anonima · senza pubblicità · con tasto SOS</div>
@@ -215,6 +217,10 @@
   </div>
 </footer>
 
+<script>
+  // Su Android: l'app registra anche a schermo spento, il browser no. Si offre subito l'APK.
+  if (/Android/i.test(navigator.userAgent)) document.getElementById('cta-apk').hidden = false;
+</script>
 <script>
   (function () {
     var opened = Date.now();
